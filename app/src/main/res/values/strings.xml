@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Zeta</string>
+    <string name="tile_label">Zeta: устройство</string>
+    <string name="channel_presence">Zeta — статус Discord</string>
+    <string name="channel_presence_desc">Постоянное уведомление, пока Zeta транслирует ваш статус в Discord</string>
+</resources>
