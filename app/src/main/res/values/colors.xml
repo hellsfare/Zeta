@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Zeta monochrome palette (runtime colours live in ui/kit/Pal.kt) -->
+    <color name="zeta_white">#FFFFFFFF</color>
+    <color name="zeta_black">#FF000000</color>
+    <color name="zeta_bg_light">#FFF7F7F7</color>
+    <color name="zeta_bg_dark">#FF0A0A0A</color>
+    <color name="zeta_surface_light">#FFFFFFFF</color>
+    <color name="zeta_surface_dark">#FF141414</color>
+    <color name="zeta_text_light">#FF0A0A0A</color>
+    <color name="zeta_text_dark">#FFF5F5F5</color>
+</resources>
