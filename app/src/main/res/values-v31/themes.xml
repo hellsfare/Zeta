@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 12+ system splash: white background, black Z -->
+    <style name="Theme.Zeta.Launch" parent="Theme.Zeta">
+        <item name="android:windowSplashScreenBackground">@color/zeta_white</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/zeta_white</item>
+    </style>
+</resources>
