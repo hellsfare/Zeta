@@ -1,0 +1,16 @@
+Zeta
+====
+
+Zeta 3.0.0 is a derivative work of "VendettaPresence 2.0.0" (based on VendettaXposed),
+distributed under the Open Software License v. 3.0 (see LICENSE). Source code of this
+derivative work is provided in full, as required by OSL-3.0 section 3.
+
+Third-party material
+--------------------
+* App icon / splash "Z": outline of the letter Z from the Texturina typeface
+  (weight 900, optical size 72), converted to an Android vector drawable.
+  Copyright 2020 The Texturina Project Authors. Licensed under the SIL Open Font License 1.1.
+  Only the single glyph outline is embedded; the font file itself is not distributed.
+* OkHttp 4.12.0 / Okio — Copyright Square, Inc. — Apache License 2.0.
+
+"Discord" is a trademark of Discord Inc. Zeta is not affiliated with or endorsed by Discord.
