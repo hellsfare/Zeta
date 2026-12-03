@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Launch theme (manifest). Before Android 12 the window background is the white Z splash. -->
+    <style name="Theme.Zeta.Launch" parent="Theme.Zeta">
+        <item name="android:windowBackground">@drawable/splash_bg</item>
+    </style>
+
+    <!-- Light: white surfaces, black accents -->
+    <style name="Theme.Zeta" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/zeta_bg_light</item>
+        <item name="android:colorBackground">@color/zeta_bg_light</item>
+        <item name="android:colorPrimary">@color/zeta_black</item>
+        <item name="android:colorPrimaryDark">@color/zeta_white</item>
+        <item name="android:colorAccent">@color/zeta_black</item>
+        <item name="android:colorControlActivated">@color/zeta_black</item>
+        <item name="android:textColorPrimary">@color/zeta_text_light</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:alertDialogTheme">@style/Theme.Zeta.Dialog</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
+    <style name="Theme.Zeta.Dialog" parent="android:Theme.Material.Light.Dialog.Alert">
+        <item name="android:colorBackground">@color/zeta_surface_light</item>
+        <item name="android:colorAccent">@color/zeta_black</item>
+        <item name="android:colorPrimary">@color/zeta_black</item>
+        <item name="android:textColorPrimary">@color/zeta_text_light</item>
+        <item name="android:windowBackground">@drawable/dialog_bg_light</item>
+    </style>
+
+    <!-- Dark: the inverse — black surfaces, white accents -->
+    <style name="Theme.Zeta.Dark" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/zeta_bg_dark</item>
+        <item name="android:colorBackground">@color/zeta_bg_dark</item>
+        <item name="android:colorPrimary">@color/zeta_white</item>
+        <item name="android:colorPrimaryDark">@color/zeta_black</item>
+        <item name="android:colorAccent">@color/zeta_white</item>
+        <item name="android:colorControlActivated">@color/zeta_white</item>
+        <item name="android:textColorPrimary">@color/zeta_text_dark</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:alertDialogTheme">@style/Theme.Zeta.Dialog.Dark</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
+    <style name="Theme.Zeta.Dialog.Dark" parent="android:Theme.Material.Dialog.Alert">
+        <item name="android:colorBackground">@color/zeta_surface_dark</item>
+        <item name="android:colorAccent">@color/zeta_white</item>
+        <item name="android:colorPrimary">@color/zeta_white</item>
+        <item name="android:textColorPrimary">@color/zeta_text_dark</item>
+        <item name="android:windowBackground">@drawable/dialog_bg_dark</item>
+    </style>
+</resources>
