@@ -31,4 +31,5 @@ object PresenceState {
     val foreground = Observable<ForegroundInfo?>(null)
     val activities = Observable<List<ActivitySpec>>(emptyList())
     val usagePermission = Observable(false)
+    val nowPlaying = Observable<Track?>(null)
 }

@@ -44,6 +44,7 @@ object Prefs {
     const val K_ANIM = "animations"
     const val K_DISCLAIMER = "disclaimer_ok"
     const val K_USER = "user_json"
+    const val K_NOWPLAYING = "now_playing"
 
     /** Settings-type apps are hidden by default (the user can re-enable them in Applications). */
     val DEFAULT_EXCLUDED = setOf(
@@ -101,6 +102,7 @@ object Prefs {
     var clearOnScreenOff by bool(K_CLEAR_OFF, true)
     var showIcons by bool(K_ICONS, false)
     var applicationId by str(K_APP_ID, "")
+    var nowPlayingEnabled by bool(K_NOWPLAYING, false)
 
     var excluded: Set<String>
         get() = HashSet(sp.getStringSet(K_EXCLUDED, emptySet()) ?: emptySet())

@@ -21,12 +21,14 @@ import app.zeta.core.AppLog
 import app.zeta.core.ConnInfo
 import app.zeta.core.CustomRpc
 import app.zeta.core.ForegroundInfo
+import app.zeta.core.NowPlaying
 import app.zeta.core.Prefs
 import app.zeta.core.PresenceState
 import app.zeta.detect.AppCatalog
 import app.zeta.detect.AssetResolver
 import app.zeta.detect.ForegroundDetector
 import app.zeta.gateway.ActivitySpec
+import app.zeta.gateway.ActivityType
 import app.zeta.gateway.GatewayClient
 import app.zeta.gateway.GatewayUser
 import app.zeta.gateway.PresenceSnapshot
@@ -47,6 +49,7 @@ class PresenceService : Service() {
     private lateinit var detector: ForegroundDetector
     private var fg: ForegroundDetector.Result? = null
     private var pollFuture: ScheduledFuture<*>? = null
+    private var npFuture: ScheduledFuture<*>? = null
     @Volatile private var screenOn = true
     private var unsubPrefs: (() -> Unit)? = null
     private var netCallback: ConnectivityManager.NetworkCallback? = null
@@ -94,6 +97,7 @@ class PresenceService : Service() {
             startGateway()
             recompute()
             schedulePoll(0)
+            scheduleNowPlaying(0)
         }
         AppLog.i("Presence service started (${Prefs.deviceMode.title})")
     }
@@ -124,6 +128,7 @@ class PresenceService : Service() {
         PresenceState.conn.set(ConnInfo(GatewayClient.State.IDLE, null))
         PresenceState.activities.set(emptyList())
         PresenceState.foreground.set(null)
+        PresenceState.nowPlaying.set(null)
         DeviceTileService.requestUpdate(this)
         AppLog.i("Presence service stopped")
         super.onDestroy()
@@ -174,6 +179,7 @@ class PresenceService : Service() {
             Prefs.K_PRESENCE -> if (!Prefs.presenceEnabled) Observable_main { stopSelf() }
             Prefs.K_USER, Prefs.K_DISCLAIMER, Prefs.K_AMOLED, Prefs.K_THEME, Prefs.K_ANIM, Prefs.K_BOOT -> Unit
             Prefs.K_INTERVAL, Prefs.K_DETECTION, Prefs.K_ACTIVITY -> { schedulePoll(0); recompute() }
+            Prefs.K_NOWPLAYING -> { PresenceState.nowPlaying.set(null); scheduleNowPlaying(0); recompute() }
             else -> recompute()
         }
     }
@@ -189,6 +195,7 @@ class PresenceService : Service() {
         if (Prefs.activityEnabled) {
             Prefs.activeCustom().forEach { c -> customActivity(c, appId)?.let { acts += it } }
             detected?.let { acts += it }
+            if (Prefs.nowPlayingEnabled) nowPlayingActivity(appId)?.let { acts += it }
         }
         PresenceState.activities.set(acts)
         return PresenceSnapshot(Prefs.onlineStatus.key, acts)
@@ -243,6 +250,37 @@ class PresenceService : Service() {
         val p = buildPresence()
         gateway?.updatePresence(p)
         updateNotification()
+    }
+
+    // ------------------------------------------------------------------ now playing
+
+    /** Re-reads the active media session every 10 s while the feature is on. */
+    private fun scheduleNowPlaying(delayMs: Long) {
+        npFuture?.cancel(false); npFuture = null
+        if (!Prefs.nowPlayingEnabled) return
+        npFuture = engine.schedule({ pollNowPlaying() }, delayMs, TimeUnit.MILLISECONDS)
+    }
+
+    private fun pollNowPlaying() {
+        val t = if (Prefs.nowPlayingEnabled) NowPlaying.current(this) else null
+        if (t != PresenceState.nowPlaying.value) {
+            PresenceState.nowPlaying.set(t)
+            recompute()
+        }
+        scheduleNowPlaying(10_000L)
+    }
+
+    private fun nowPlayingActivity(appId: String?): ActivitySpec? {
+        val t = PresenceState.nowPlaying.value ?: return null
+        if (t.title.isBlank()) return null
+        return ActivitySpec(
+            name = AppCatalog.label(this, t.pkg).ifBlank { "Telegram" },
+            type = ActivityType.LISTENING,
+            details = t.title,
+            state = t.artist ?: t.album,
+            startMs = t.startMs,
+            applicationId = appId,
+        )
     }
 
     // ------------------------------------------------------------------ detection loop

@@ -97,6 +97,14 @@ class SettingsScreen(host: MainActivity) : Screen(host) {
         look.addView(ToggleRow(ctx, R.drawable.ic_bolt, "Анимации интерфейса", "Плавные переходы и эффекты", Prefs.animations) { on -> Prefs.animations = on; Anim.enabled = on })
         c.addView(look)
 
+        // --- music
+        c.addView(ctx.sectionLabel("Музыка"))
+        val music = ctx.card(12)
+        music.addView(ctx.navRow(R.drawable.ic_notifications, "Сейчас играет", "Трек из Telegram и других плееров в статусе Discord") {
+            host.push(NowPlayingScreen(host))
+        })
+        c.addView(music)
+
         // --- diagnostics
         c.addView(ctx.sectionLabel("Диагностика"))
         val diag = ctx.card(12)
